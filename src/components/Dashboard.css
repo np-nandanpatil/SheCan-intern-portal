@@ -1,0 +1,237 @@
+.dashboard-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 20px;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+  background: #2D3748;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  border: 1px solid #4A5568;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+
+
+.user-info h1 {
+  color: #FFFFFF;
+  font-size: 1.75rem;
+  margin-bottom: 4px;
+}
+
+.user-email {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.logout-button {
+  background: #dc3545;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.logout-button:hover {
+  background: #c82333;
+  transform: translateY(-1px);
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.stats-card,
+.rewards-card,
+.progress-card {
+  background: #2D3748;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  border: 1px solid #4A5568;
+}
+
+.stats-card h2,
+.rewards-card h2,
+.progress-card h2 {
+  color: #FFFFFF;
+  margin-bottom: 20px;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.stat-item {
+  text-align: center;
+  padding: 20px;
+  background: linear-gradient(135deg, #4A5568 0%, #2D3748 100%);
+  border-radius: 8px;
+  border: 1px solid #718096;
+}
+
+.stat-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #FF6633;
+  margin-bottom: 8px;
+}
+
+.stat-label {
+  color: #A0AEC0;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.rewards-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.reward-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border-radius: 8px;
+  border: 2px solid #4A5568;
+  transition: all 0.3s ease;
+  background: #2D3748;
+}
+
+.reward-item.unlocked {
+  border-color: #FF6633;
+  background: linear-gradient(135deg, #2D3748 0%, #4A5568 100%);
+}
+
+.reward-item.locked {
+  border-color: #4A5568;
+  background: #1A202C;
+  opacity: 0.7;
+}
+
+.reward-icon {
+  font-size: 2rem;
+  width: 50px;
+  text-align: center;
+}
+
+.reward-info {
+  flex: 1;
+}
+
+.reward-info h3 {
+  color: #FFFFFF;
+  margin-bottom: 4px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.reward-info p {
+  color: #A0AEC0;
+  font-size: 0.85rem;
+}
+
+.reward-status {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.reward-item.unlocked .reward-status {
+  color: #FF6633;
+}
+
+.reward-item.locked .reward-status {
+  color: #A0AEC0;
+}
+
+.progress-info {
+  text-align: center;
+}
+
+.progress-info p {
+  color: #FFFFFF;
+  margin-bottom: 16px;
+  font-weight: 500;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 12px;
+  background: #4A5568;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(135deg, #FF6633 0%, #FF8C42 100%);
+  border-radius: 6px;
+  transition: width 0.3s ease;
+}
+
+.progress-text {
+  color: #A0AEC0;
+  font-size: 0.9rem;
+}
+
+.remaining {
+  color: #dc3545;
+  font-weight: 500;
+  margin-left: 8px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .dashboard-container {
+    padding: 16px;
+  }
+  
+  .dashboard-header {
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+  }
+  
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  .reward-item {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+  }
+  
+  .reward-status {
+    align-self: center;
+  }
+} 
