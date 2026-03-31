@@ -1,44 +1,47 @@
+The existing README does not accurately reflect the actual codebase. Here's a corrected README.md:
+
 # SheCan Intern Portal
 
-A modern fundraising intern portal built with React, Firebase, and GitHub Actions for automated deployment.
+A modern fundraising intern portal built with React and Firebase, featuring role-based authentication, real-time data management, and automated deployment capabilities.
 
 ## Features
 
 ### For Interns
-- **User Authentication**: Simple login system with mock authentication
-- **Dashboard**: Personal fundraising stats and progress tracking
+- **Secure Authentication**: Login system with Firebase Firestore integration
+- **Personal Dashboard**: View fundraising stats, progress tracking, and earned rewards
 - **Rewards System**: Unlockable badges based on fundraising milestones
-- **Leaderboard**: Compare performance with other interns
+- **Real-time Leaderboard**: Compare performance with other interns with live data
+- **Referral Code System**: Personal referral codes for tracking donations
 
 ### For Admins
-- **Admin Authentication**: Secure admin login with role-based access
-- **Intern Management**: Add, edit, and delete intern accounts with real Firestore database
-- **Leaderboard Monitoring**: View all interns and their fundraising progress
-- **User Credentials**: Set passwords for new interns
-- **Database Management**: All data stored in Firestore 'interns' collection
+- **Admin Authentication**: Secure admin login with hardcoded credentials
+- **Complete Intern Management**: Add, edit, update, and delete intern accounts
+- **Real-time Database Operations**: All operations directly interact with Firestore
+- **Automatic Data Generation**: Username and referral code generation for new interns
+- **Live Monitoring**: Real-time view of all interns and their fundraising progress
 
 ### General
-- **Responsive Design**: Works seamlessly on desktop and mobile devices
-- **Modern UI**: Clean, intuitive interface with gradient backgrounds
-- **Role-Based Access**: Separate interfaces for admins and interns
+- **Responsive Design**: Mobile-first design that works on all devices
+- **Role-Based Routing**: Separate protected routes for admins and interns
+- **Real-time Data**: Live updates from Firestore database
+- **Modern UI**: Clean interface with gradient backgrounds and modern CSS
 
 ## Tech Stack
 
 - **Frontend**: React 18 with functional components and hooks
-- **Routing**: React Router v6 for navigation
-- **Backend**: Firebase Firestore (configured for future use)
+- **Routing**: React Router v6 with protected routes
+- **Database**: Firebase Firestore for real-time data storage
+- **State Management**: React Context API for authentication
 - **Styling**: Custom CSS with modern design patterns
-- **Deployment**: GitHub Actions for automated deployment to GitHub Pages
+- **Deployment**: GitHub Pages ready with environment variable support
 
 ## Demo Credentials
 
-For testing purposes, use these demo credentials:
-
 ### Admin Access
-- **Email**: admin@shecan.com
+- **Email**: admin@shecan.org
 - **Password**: admin123
 
-**Note**: Admin will create all intern accounts through the admin dashboard. Interns can only log in with accounts created by the admin.
+**Note**: Intern accounts must be created by the admin through the admin dashboard. Interns cannot self-register.
 
 ## Quick Start
 
@@ -46,6 +49,7 @@ For testing purposes, use these demo credentials:
 
 - Node.js (version 16 or higher)
 - npm or yarn package manager
+- Firebase project with Firestore enabled
 - Git
 
 ### Installation
@@ -61,33 +65,45 @@ For testing purposes, use these demo credentials:
    npm install
    ```
 
-3. **Start the development server**
+3. **Set up Firebase configuration**
+   Create a `.env` file in the root directory:
+   ```bash
+   REACT_APP_FIREBASE_API_KEY=your_firebase_api_key
+   REACT_APP_FIREBASE_AUTH_DOMAIN=your_project.firebaseapp.com
+   REACT_APP_FIREBASE_PROJECT_ID=your_project_id
+   REACT_APP_FIREBASE_STORAGE_BUCKET=your_project.appspot.com
+   REACT_APP_FIREBASE_MESSAGING_SENDER_ID=123456789012
+   REACT_APP_FIREBASE_APP_ID=1:123456789012:web:abcdefghijklmnop
+   ```
+
+4. **Start the development server**
    ```bash
    npm start
    ```
 
-4. **Open your browser**
+5. **Open your browser**
    Navigate to `http://localhost:3000` to view the application.
 
 ## Project Structure
 
 ```
 src/
-├── components/          # React components
-│   ├── Dashboard.js     # Main dashboard with stats and rewards
-│   ├── Leaderboard.js   # Leaderboard component
-│   ├── Login.js         # Authentication component
-│   ├── Navigation.js    # Navigation bar
-│   └── *.css           # Component-specific styles
-├── contexts/            # React contexts
-│   └── AuthContext.js   # Authentication state management
-├── firebase/            # Firebase configuration and data
-│   ├── config.js        # Firebase setup
-│   └── data.js          # Data service and dummy data
-├── App.js              # Main application component
-├── App.css             # Global styles
-├── index.js            # Application entry point
-└── index.css           # Base styles
+├── components/              # React components
+│   ├── AdminDashboard.js   # Admin interface for managing interns
+│   ├── Dashboard.js        # Intern dashboard with stats and rewards
+│   ├── Leaderboard.js      # Real-time leaderboard component
+│   ├── Login.js            # Authentication component
+│   ├── Navigation.js       # Navigation bar for interns
+│   └── *.css              # Component-specific styles
+├── contexts/
+│   └── AuthContext.js      # Authentication state management
+├── firebase/
+│   ├── config.js           # Firebase configuration
+│   └── firestore.js        # Database operations and authentication
+├── App.js                  # Main app with routing
+├── App.css                 # Global styles
+├── index.js                # Application entry point
+└── index.css               # Base styles
 ```
 
 ## Available Scripts
@@ -96,166 +112,127 @@ src/
 - `npm run build` - Builds the app for production
 - `npm test` - Launches the test runner
 - `npm run eject` - Ejects from Create React App (irreversible)
-- `npm run deploy` - Deploys to GitHub Pages (requires gh-pages setup)
+- `npm run deploy` - Deploys to GitHub Pages
+
+## Database Structure
+
+### Firestore Collections
+
+#### `interns` Collection
+Each intern document contains:
+```javascript
+{
+  name: "Full Name",
+  email: "intern@example.com",
+  password: "intern_password",
+  username: "generated_username",
+  referralCode: "generatedcode2025",
+  donationsRaised: 0,
+  joinDate: serverTimestamp()
+}
+```
+
+### Admin Data
+Admin users are currently hardcoded in `firestore.js`:
+```javascript
+{
+  id: "admin1",
+  name: "Admin User", 
+  email: "admin@shecan.org",
+  password: "admin123",
+  role: "admin"
+}
+```
+
+## Key Features Implementation
+
+### Authentication System
+- **Admin Authentication**: Hardcoded credentials in `firestore.js`
+- **Intern Authentication**: Firestore-based with email/password
+- **Route Protection**: Separate routes for admin and intern interfaces
+- **Persistent Sessions**: localStorage-based session management
+
+### Admin Functions
+- **Add Intern**: Creates new intern with auto-generated username/referral code
+- **Update Intern**: Modify intern details and donation amounts
+- **Delete Intern**: Remove intern accounts from Firestore
+- **View All**: Real-time list of all interns with sorting
+
+### Intern Functions  
+- **View Stats**: Personal fundraising statistics
+- **Rewards System**: Badge unlocking based on donation thresholds
+- **Leaderboard**: Live ranking among all interns
+- **Profile Management**: View personal information and referral code
 
 ## Deployment
 
-### GitHub Pages (Automated)
+### GitHub Pages Setup
 
-The application is configured for automated deployment to GitHub Pages using GitHub Actions. Every push to the main branch triggers a build and deployment.
-
-#### Prerequisites
-
-1. **Enable GitHub Pages** in your repository settings
-2. **Set source to GitHub Actions** in the Pages settings
-3. **Set up environment variables** as repository secrets (see Environment Variables Setup section)
-
-#### Deployment Steps
-
-1. **Push your code to the main branch**
-2. **GitHub Actions will automatically**:
-   - Install dependencies
-   - Build the application with environment variables
-   - Deploy to GitHub Pages
-
-#### Manual Deployment
-
-If you prefer manual deployment:
-
-1. **Build the application**
-   ```bash
-   npm run build
+1. **Update package.json homepage**:
+   ```json
+   "homepage": "https://yourusername.github.io/SheCan-intern-portal"
    ```
 
-2. **Deploy the build folder** to your preferred hosting service
+2. **Set up GitHub repository secrets** for Firebase configuration:
+   - `REACT_APP_FIREBASE_API_KEY`
+   - `REACT_APP_FIREBASE_AUTH_DOMAIN`
+   - `REACT_APP_FIREBASE_PROJECT_ID`
+   - `REACT_APP_FIREBASE_STORAGE_BUCKET`
+   - `REACT_APP_FIREBASE_MESSAGING_SENDER_ID`
+   - `REACT_APP_FIREBASE_APP_ID`
 
-#### Troubleshooting
-
-- **Build fails**: Check that all required environment variables are set as repository secrets
-- **Firebase not working**: Verify Firebase configuration in environment variables
-- **Page not loading**: Ensure GitHub Pages is enabled and set to GitHub Actions source
-
-## Environment Variables Setup
-
-### Local Development
-
-1. **Create a `.env` file** in the root directory with your Firebase configuration values.
-2. **Add the following environment variables** to your `.env` file:
-
+3. **Deploy**:
    ```bash
-   # Firebase Configuration
-   REACT_APP_FIREBASE_API_KEY=your_firebase_api_key_here
-   REACT_APP_FIREBASE_AUTH_DOMAIN=your_project.firebaseapp.com
-   REACT_APP_FIREBASE_PROJECT_ID=your_project_id
-   REACT_APP_FIREBASE_STORAGE_BUCKET=your_project.appspot.com
-   REACT_APP_FIREBASE_MESSAGING_SENDER_ID=123456789012
-   REACT_APP_FIREBASE_APP_ID=1:123456789012:web:abcdefghijklmnop
-
-   # App Configuration
-   REACT_APP_APP_NAME=SheCan Intern Portal
-   REACT_APP_APP_VERSION=1.0.0
-   REACT_APP_APP_ENV=development
-
-   # GitHub Pages Configuration
-   REACT_APP_HOMEPAGE=https://yourusername.github.io/SheCan-intern-portal
+   npm run deploy
    ```
-
-### GitHub Actions Deployment
-
-To deploy with GitHub Actions, you need to set up the following secrets in your GitHub repository:
-
-1. **Go to your repository settings** → **Secrets and variables** → **Actions**
-2. **Add the following repository secrets**:
-
-   - `REACT_APP_FIREBASE_API_KEY` - Your Firebase API key
-   - `REACT_APP_FIREBASE_AUTH_DOMAIN` - Your Firebase auth domain
-   - `REACT_APP_FIREBASE_PROJECT_ID` - Your Firebase project ID
-   - `REACT_APP_FIREBASE_STORAGE_BUCKET` - Your Firebase storage bucket
-   - `REACT_APP_FIREBASE_MESSAGING_SENDER_ID` - Your Firebase messaging sender ID
-   - `REACT_APP_FIREBASE_APP_ID` - Your Firebase app ID
-   - `REACT_APP_APP_NAME` - Your app name (e.g., "SheCan Intern Portal")
-   - `REACT_APP_APP_VERSION` - Your app version (e.g., "1.0.0")
-   - `REACT_APP_APP_ENV` - Environment (e.g., "production")
-   - `REACT_APP_HOMEPAGE` - Your GitHub Pages URL (e.g., "https://yourusername.github.io/SheCan-intern-portal")
-
-### Database Structure
-
-The application uses Firestore with the following collection structure:
-
-### `interns` Collection
-Each intern document contains:
-- `username` (name_year format, e.g., "sarah_2025")
-- `password` (set by admin)
-- `joinDate` (server timestamp)
-- `referralCode` (name2025 format, e.g., "sarah2025")
-- `donationsRaised` (number, default 0)
-- `name` (full name)
-- `email` (login email)
 
 ## Firebase Configuration
 
-To use real Firebase data:
-
-1. **Create a Firebase project** at [Firebase Console](https://console.firebase.google.com/)
-2. **Enable Firestore Database**
-3. **Get your Firebase config** from Project Settings → General → Your apps
-4. **Set up environment variables** as described above
-5. **Admin will create all intern data** through the admin dashboard
+1. **Create Firebase Project** at [Firebase Console](https://console.firebase.google.com/)
+2. **Enable Firestore Database** 
+3. **Set up Firestore rules**:
+   ```javascript
+   rules_version = '2';
+   service cloud.firestore {
+     match /databases/{database}/documents {
+       match /interns/{document} {
+         allow read, write: if true; // Configure based on your security needs
+       }
+     }
+   }
+   ```
 
 ## Customization
 
-### Adding New Interns
-
-Edit the `dummyInterns` array in `src/firebase/data.js`:
-
+### Adding Reward Tiers
+Modify the rewards system in `firestore.js`:
 ```javascript
-{
-  id: '6',
-  name: 'New Intern Name',
-  email: 'new.intern@example.com',
-  referralCode: 'newintern2025',
-  amountRaised: 1500,
-  avatar: 'https://via.placeholder.com/150/COLOR/FFFFFF?text=NI'
-}
-```
-
-### Modifying Rewards
-
-Update the `rewards` array in `src/firebase/data.js`:
-
-```javascript
-{
-  id: 6,
-  name: 'Custom Badge',
-  description: 'Raise $X to unlock',
-  threshold: 1000,
-  icon: '🏆',
-  unlocked: false
-}
+const rewards = [
+  { id: 1, name: 'First Donation', threshold: 100, icon: '🌟' },
+  { id: 2, name: 'Rising Star', threshold: 500, icon: '⭐' },
+  // Add more tiers...
+];
 ```
 
 ### Styling Changes
+- **Global styles**: `src/App.css`
+- **Component styles**: Individual `.css` files in `src/components/`
+- **Colors**: CSS custom properties throughout component files
 
-- Global styles: `src/App.css`
-- Component-specific styles: `src/components/*.css`
-- Color scheme: Update CSS custom properties in component files
+## Security Considerations
+
+⚠️ **Important**: This application currently uses:
+- Hardcoded admin credentials
+- Basic password storage (not hashed)
+- Simple authentication flow
+
+For production use:
+- Implement Firebase Authentication
+- Use password hashing
+- Add proper security rules
+- Implement HTTPS enforcement
 
 ## Contributing
 
 1. Fork the repository
 2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-## License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-## Support
-
-For support or questions, please open an issue in the GitHub repository.
-
----
-
-**Note**: This is a demo application with mock authentication and dummy data. For production use, implement proper authentication and connect to a real database. 
